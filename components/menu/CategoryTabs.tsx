@@ -25,19 +25,19 @@ export function CategoryTabs({ categories, active, onChange }: Props) {
   return (
     <div
       ref={ref}
-      className="flex gap-2 overflow-x-auto scrollbar-hide px-4 py-2 sticky top-0 z-10 bg-[var(--color-background)] border-b border-[var(--color-border)]"
+      className="flex gap-2 overflow-x-auto scrollbar-hide px-4 py-2.5 sticky top-[62px] z-10"
+      style={{ background: 'rgba(6,6,15,0.88)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}
     >
       {all.map(cat => (
         <button
           key={cat.id}
           data-id={cat.id}
           onClick={() => scroll(cat.id)}
-          className={`
-            flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all
-            ${active === cat.id
-              ? 'bg-[var(--color-primary)] text-white shadow-sm'
-              : 'bg-white text-[var(--color-text-muted)] border border-[var(--color-border)] hover:border-[var(--color-primary)]'}
-          `}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all flex-shrink-0"
+          style={active === cat.id
+            ? { background: '#F59E0B', color: '#06060F', boxShadow: '0 4px 16px rgba(245,158,11,0.35)' }
+            : { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.08)' }
+          }
         >
           <span>{cat.icon}</span>
           <span>{lang === 'wo' ? cat.nameWolof : cat.name}</span>

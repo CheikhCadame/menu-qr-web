@@ -10,34 +10,34 @@ interface Props {
 }
 
 export function SplitBill({ total, splitCount, onChange, lang }: Props) {
-  const label  = lang === 'wo' ? 'Sépp addition bi' : 'Partager l\'addition'
+  const label     = lang === 'wo' ? 'Sépp addition bi' : "Partager l'addition"
   const perPerson = Math.ceil(total / splitCount)
 
   return (
-    <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3">
-      <div className="flex items-center gap-2 mb-2">
-        <Users size={16} className="text-amber-600" />
-        <p className="text-sm font-semibold text-amber-800">{label}</p>
-      </div>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          {[1, 2, 3, 4, 5, 6].map(n => (
-            <button
-              key={n}
-              onClick={() => onChange(n)}
-              className={`w-8 h-8 rounded-full text-sm font-bold transition-colors ${
-                splitCount === n
-                  ? 'bg-amber-500 text-white'
-                  : 'bg-white border border-amber-300 text-amber-700'
-              }`}
-            >
-              {n}
-            </button>
-          ))}
+    <div className="rounded-2xl p-3.5 mt-3" style={{ background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.18)' }}>
+      <div className="flex items-center gap-2 mb-3">
+        <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: 'rgba(245,158,11,0.15)' }}>
+          <Users size={13} className="text-amber-400" />
         </div>
+        <p className="text-sm font-semibold text-amber-300">{label}</p>
+      </div>
+      <div className="flex items-center gap-2">
+        {[1, 2, 3, 4, 5, 6].map(n => (
+          <button
+            key={n}
+            onClick={() => onChange(n)}
+            className="w-8 h-8 rounded-full text-sm font-bold transition-all"
+            style={splitCount === n
+              ? { background: '#F59E0B', color: '#06060F', boxShadow: '0 4px 12px rgba(245,158,11,0.4)' }
+              : { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(245,158,11,0.2)', color: 'rgba(255,255,255,0.5)' }
+            }
+          >
+            {n}
+          </button>
+        ))}
       </div>
       {splitCount > 1 && (
-        <p className="text-xs text-amber-700 mt-2 font-medium">
+        <p className="text-xs mt-2.5 font-semibold" style={{ color: '#FCD34D' }}>
           {perPerson.toLocaleString('fr-SN')} FCFA / personne
         </p>
       )}

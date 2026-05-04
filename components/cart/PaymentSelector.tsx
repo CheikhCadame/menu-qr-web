@@ -3,10 +3,10 @@
 import type { PaymentMethod } from '@/types'
 
 const METHODS: { id: PaymentMethod; label: string; icon: string; available: boolean }[] = [
-  { id: 'wave',         label: 'Wave',         icon: '🌊', available: true },
-  { id: 'orange_money', label: 'Orange Money',  icon: '🟠', available: true },
-  { id: 'cash',         label: 'Cash',          icon: '💵', available: true },
-  { id: 'card',         label: 'Carte',         icon: '💳', available: false },
+  { id: 'wave',         label: 'Wave',        icon: '🌊', available: true },
+  { id: 'orange_money', label: 'Orange Money', icon: '🟠', available: true },
+  { id: 'cash',         label: 'Cash',         icon: '💵', available: true },
+  { id: 'card',         label: 'Carte',        icon: '💳', available: false },
 ]
 
 interface Props {
@@ -18,18 +18,29 @@ interface Props {
 export function PaymentSelector({ selected, onChange, lang }: Props) {
   const title = lang === 'wo' ? 'Yor xalis ak:' : 'Payer avec :'
   return (
-    <div className="mt-4">
-      <p className="text-sm font-semibold mb-2">{title}</p>
-      <div className="grid grid-cols-2 gap-2">
+    <div className="mt-4 mb-2">
+      <p className="text-xs font-semibold mb-2.5 uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.35)' }}>
+        {title}
+      </p>
+      <div className="grid grid-cols-3 gap-2">
         {METHODS.filter(m => m.available).map(method => (
           <button
             key={method.id}
             onClick={() => onChange(method.id)}
-            className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-sm font-medium transition-all ${
-              selected === method.id
-                ? 'border-[var(--color-primary)] bg-amber-50 text-[var(--color-primary-dark)]'
-                : 'border-[var(--color-border)] bg-white text-[var(--color-text)]'
-            }`}
+            className="flex flex-col items-center gap-1.5 px-2 py-3 rounded-2xl text-xs font-semibold transition-all"
+            style={selected === method.id
+              ? {
+                  background: 'rgba(245,158,11,0.15)',
+                  border: '1px solid rgba(245,158,11,0.4)',
+                  color: '#F59E0B',
+                  boxShadow: '0 4px 16px rgba(245,158,11,0.15)',
+                }
+              : {
+                  background: 'rgba(255,255,255,0.04)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  color: 'rgba(255,255,255,0.45)',
+                }
+            }
           >
             <span className="text-xl">{method.icon}</span>
             <span>{method.label}</span>
